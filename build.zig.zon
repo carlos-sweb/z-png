@@ -1,6 +1,7 @@
 .{
     .name = .z_png,
     .version = "0.1.0",
+    .fingerprint = 0x9a77ca051b28ddc8,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{},
     .paths = .{
