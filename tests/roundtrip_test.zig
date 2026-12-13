@@ -4,7 +4,7 @@ const zpng = @import("zpng");
 fn makePattern(allocator: std.mem.Allocator, len: usize, seed: u8) ![]u8 {
     const buf = try allocator.alloc(u8, len);
     for (buf, 0..) |*b, i| {
-        b.* = @intCast((i * 53 + seed * 17 + (i >> 3)) & 0xFF);
+        b.* = @intCast((i *% 53 +% @as(usize, seed) *% 17 +% (i >> 3)) & 0xFF);
     }
     return buf;
 }
