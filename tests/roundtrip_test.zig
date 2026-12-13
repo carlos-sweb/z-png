@@ -62,7 +62,8 @@ test "full roundtrip matrix: all 5 color types x valid bit depths x none/adam7" 
             if (spec.depth < 8) {
                 const used_bits_last = (d[0] * spec.depth) % 8;
                 if (used_bits_last != 0) {
-                    const keep_mask: u8 = @intCast(0xFF << @intCast(8 - used_bits_last));
+                    const shift: u3 = @intCast(8 - used_bits_last);
+                    const keep_mask: u8 = @as(u8, 0xFF) << shift;
                     var y: u32 = 0;
                     while (y < d[1]) : (y += 1) {
                         raw[(y + 1) * row_bytes - 1] &= keep_mask;

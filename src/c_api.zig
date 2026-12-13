@@ -151,7 +151,7 @@ export fn zpng_decode(
         if (o.max_memory > 0) opts.max_memory_bytes = o.max_memory;
     }
 
-    var img = zpng.decode(gpa, ptr[0..png_len], opts) catch |err| return mapError(err);
+    const img = zpng.decode(gpa, ptr[0..png_len], opts) catch |err| return mapError(err);
     if (img.palette) |p| gpa.free(p);
     if (img.trns) |t| gpa.free(t);
 

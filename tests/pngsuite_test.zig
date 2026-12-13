@@ -31,8 +31,9 @@ test "Official PngSuite conformance (162 valid + 14 corrupted x*.png)" {
 
         const expect_fail = entry.name[0] == 'x';
         if (expect_fail) {
-            if (zpng.decode(allocator, bytes, .{ .target_format = .rgba8 })) |*img| {
-                img.deinit(allocator);
+            if (zpng.decode(allocator, bytes, .{ .target_format = .rgba8 })) |img| {
+                var owned = img;
+                owned.deinit(allocator);
                 std.debug.print("FAIL: corrupted PngSuite file '{s}' unexpectedly decoded!\n", .{entry.name});
                 return error.TestUnexpectedResult;
             } else |_| {
