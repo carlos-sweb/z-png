@@ -32,7 +32,12 @@ DYNAMIC_TARGETS=(
   riscv64-linux-gnu
 )
 
-echo "=== Building libzpng v${VERSION} (7 static .a + 3 Linux dynamic .so, ReleaseFast) ==="
+WINDOWS_TARGETS=(
+  x86_64-windows-gnu
+  aarch64-windows-gnu
+)
+
+echo "=== Building libzpng v${VERSION} (9 static + 5 dynamic targets, ReleaseFast) ==="
 
 for t in "${STATIC_TARGETS[@]}"; do
   echo "--> [$t] Building libzpng.a..."
@@ -49,6 +54,23 @@ for t in "${DYNAMIC_TARGETS[@]}"; do
   zig build lib -Dlinkage=dynamic -Doptimize=ReleaseFast -Dtarget="$t" --prefix "$OUT_PREFIX"
   mkdir -p "$STAGE_DIR/lib/$t"
   cp -a "$OUT_PREFIX/lib/libzpng.so"* "$STAGE_DIR/lib/$t/"
+  rm -rf "$OUT_PREFIX"
+done
+
+for t in "${WINDOWS_TARGETS[@]}"; do
+  echo "--> [$t] Building static zpng.lib..."
+  OUT_PREFIX="$STAGE_DIR/tmp-${t}-static"
+  zig build lib -Dlinkage=static -Doptimize=ReleaseFast -Dtarget="$t" --prefix "$OUT_PREFIX"
+  mkdir -p "$STAGE_DIR/lib/$t"
+  cp -a "$OUT_PREFIX/lib/"*zpng* "$STAGE_DIR/lib/$t/"
+  rm -rf "$OUT_PREFIX"
+
+  echo "--> [$t] Building dynamic zpng.dll..."
+  OUT_PREFIX="$STAGE_DIR/tmp-${t}-dyn"
+  zig build lib -Dlinkage=dynamic -Doptimize=ReleaseFast -Dtarget="$t" --prefix "$OUT_PREFIX"
+  mkdir -p "$STAGE_DIR/lib/${t}-shared"
+  [ -d "$OUT_PREFIX/bin" ] && cp -a "$OUT_PREFIX/bin/"*zpng* "$STAGE_DIR/lib/${t}-shared/" || true
+  [ -d "$OUT_PREFIX/lib" ] && cp -a "$OUT_PREFIX/lib/"*zpng* "$STAGE_DIR/lib/${t}-shared/" || true
   rm -rf "$OUT_PREFIX"
 done
 

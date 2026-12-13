@@ -15,8 +15,8 @@ Pure-Zig **ISO/IEC 15948 (PNG 1.2)** decoder & encoder with **zero C dependencie
 - **Certified with official PngSuite:** 162/162 valid reference PNGs decoded & roundtripped + 14/14 corrupted `x*.png` files cleanly rejected, zero memory leaks.
 - **Security built-in:** `max_width`, `max_height`, `max_memory_bytes` zip-bomb guards, overflow checks, strict CRC-32 & Adler-32 validation.
 - **Unified multi-target release (`libzpng-vX.Y.Z.tar.gz`):**
-  - 7 static `.a` targets: `x86_64/aarch64/riscv64-linux-musl`, `x86_64/aarch64-macos`, `x86_64/aarch64-freebsd`.
-  - 3 dynamic `.so` targets: `x86_64/aarch64/riscv64-linux-gnu`.
+  - 9 static targets (`.a` / `.lib`): `x86_64/aarch64/riscv64-linux-musl`, `x86_64/aarch64-macos`, `x86_64/aarch64-freebsd`, `x86_64/aarch64-windows-gnu`.
+  - 5 dynamic targets (`.so` / `.dll`): `x86_64/aarch64/riscv64-linux-gnu`, `x86_64/aarch64-windows-gnu`.
 
 ## Quickstart (Zig)
 
